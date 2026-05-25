@@ -9,11 +9,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-/*
-| =========================
-| GUEST (belum login)
-| =========================
-*/
+
+
 Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/admin/dashboard', function () {
@@ -26,6 +23,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
 });
 Route::middleware('guest')->group(function () {
+
 
     Route::get('/login', function () {
         return view('login');
@@ -42,11 +40,7 @@ Route::middleware('guest')->group(function () {
         ->name('register.post');
 });
 
-/*
-| =========================
-| AUTH (sudah login)
-| =========================
-*/
+
 
 Route::middleware(['auth', 'admin'])->group(function () {
 
@@ -54,6 +48,21 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/products/create', [ProductController::class, 'create']);
     Route::post('/admin/products', [ProductController::class, 'store']);
 });
+
+// CART & PEMBAYARAN (user)
+Route::middleware('auth')->group(function () {
+    Route::get('/cart', [\App\Http\Controllers\CartController::class, 'index']);
+
+    Route::post('/cart/items', [\App\Http\Controllers\CartController::class, 'store']);
+    Route::put('/cart/items/{item}', [\App\Http\Controllers\CartController::class, 'update']);
+    Route::delete('/cart/items/{item}', [\App\Http\Controllers\CartController::class, 'destroy']);
+
+    Route::get('/cart/checkout', [\App\Http\Controllers\CartController::class, 'checkout']);
+
+    Route::post('/payments', [\App\Http\Controllers\PaymentController::class, 'store']);
+    Route::get('/payments', [\App\Http\Controllers\PaymentController::class, 'index']);
+});
+
 
 Route::get('/shop', function () {
     $products = Product::all();

@@ -85,7 +85,26 @@
 
         <br><br>
 
+        <form action="/cart/items" method="POST" style="margin-bottom:12px;">
+            @csrf
+            <input type="hidden" name="product_id" value="{{ $id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn">Add to Cart</button>
+        </form>
+
+        <!-- Debug: pastikan product_id ada di tabel products -->
+        @php
+            $exists = \App\Models\Product::where('id', $id)->exists();
+        @endphp
+        @if(!$exists)
+            <p style="color:red;">Produk ID {{ $id }} belum ada di tabel products. (Kalau mau langsung, jalankan seeder ProductSeeder)</p>
+        @endif
+
+
+
+
         <a href="/home" class="btn">Back</a>
+
 
     </div>
 
